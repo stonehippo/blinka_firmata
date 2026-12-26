@@ -3,6 +3,7 @@ from blinka_firmata.firmata import Firmata
 from blinka_firmata.firmata_constants import FirmataConstants
 
 board = Firmata()
+# change to the pin you have connected a servo to
 servo_pin = 12
 # Tune these values for you servo
 min_pulse = 544 # servo at ~0 angle
