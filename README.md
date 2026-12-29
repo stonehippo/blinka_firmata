@@ -51,6 +51,7 @@ I'm going to take my time on this work, so I'll be keeping track of what's done 
   - [x] I2C
   - [ ] SPI
 - [x] Servo support
+- [x] Serial support
 
 -----
 
