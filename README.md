@@ -54,6 +54,6 @@ I'm going to take my time on this work, so I'll be keeping track of what's done 
 
 -----
 
-Copyright (c) 2025 George White
+Copyright (c) 2025-2027 George White
 
 See [LICENSE](./LICENSE) for details.
