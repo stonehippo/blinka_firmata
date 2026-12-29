@@ -32,6 +32,7 @@ class FirmataEvents:
 			FirmataConstants.ANALOG_MESSAGE: {},
 			FirmataConstants.DIGITAL_MESSAGE: {},
 			FirmataConstants.I2C_REPLY: {},
+			FirmataConstants.SERIAL_REPLY: {},
 		}
 		# caches for previous values received
 		self._digital_values = {}
@@ -60,3 +61,5 @@ class FirmataEvents:
 				self._registry[event_type][pin_or_address]([pin_or_address, value])
 			elif event_type == FirmataConstants.I2C_REPLY:
 				self._registry[event_type][pin_or_address]([pin_or_address, value, register])
+			elif event_type == FirmataConstants.SERIAL_REPLY:
+				self._registry[event_type][pin_or_address]([pin_or_address, value])
