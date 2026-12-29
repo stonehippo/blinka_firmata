@@ -98,3 +98,46 @@ class FirmataConstants:
 	I2C_MODE_READ_STOP =      0b00011000
 	I2C_AUTO_TRANS_STOP =     0b00000000
 	I2C_AUTO_TRANS_RESTART =  0b00000010
+
+	# Serial port IDs
+	# Up to 8 hardware UARTS are possible
+	HW_SERIAL0 =              0x00 # not available if serial transport is being used
+	HW_SERIAL1 =              0x01
+	HW_SERIAL2 =              0x02
+	HW_SERIAL3 =              0x03
+	HW_SERIAL4 =              0x04
+	HW_SERIAL5 =              0x05
+	HW_SERIAL6 =              0x06
+	HW_SERIAL7 =              0x07
+
+	# pin capability values for hardware UARTs
+	RES_RX0 =                 0x00
+	RES_TX0 =                 0x01
+	RES_RX1 =                 0x02
+	RES_TX1 =                 0x03
+	RES_RX2 =                 0x04
+	RES_TX2 =                 0x05
+	RES_RX3 =                 0x06
+	RES_TX3 =                 0x07
+
+	# Up to 8 software serial UARTS
+	SW_SERIAL0 =              0x08
+	SW_SERIAL1 =              0x09
+	SW_SERIAL2 =              0x0A
+	SW_SERIAL3 =              0x0B
+	SW_SERIAL4 =              0x0C
+	SW_SERIAL5 =              0x0D
+	SW_SERIAL6 =              0x0E
+	SW_SERIAL7 =              0x0F
+
+	SERIAL_CONFIG =           0x10
+	SERIAL_WRITE =            0x20
+	SERIAL_READ =             0x30
+	SERIAL_REPLY =            0x40
+	SERIAL_CLOSE =            0x50
+	SERIAL_FLUSH =            0x60
+	SERIAL_LISTEN =           0x70
+
+	SERIAL_READ_ONCE =        0x01
+	SERIAL_READ_CONTIUOUSLY = 0x00
+

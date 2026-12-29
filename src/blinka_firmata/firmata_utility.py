@@ -72,11 +72,21 @@ def get_analog_pins(amap:Optional[list]=None) -> Optional[tuple]:
 	
 	return tuple(analog_pins)
 
-def to_7bit(n):
+# Firmata uses 7-bit bytes for data
+# convert a value to a 7-bit byte
+def to_7bit(n:int) -> list:
 	return [n & 0x7f, (n >> 7) & 0x7f]
 
-def from_7bit(n):
+# convert a value from a 7-bit byte
+def from_7bit(n:list) -> int:
 	return n[0] + (n[1] << 7)
+
+# the Serial protocol requires three 7-bit values for the baud
+def baud_to_7bit(n:int) -> list:
+	return [n & 0x7f, (n >> 7) & 0x7f, (n >> 14) & 0x7f]
+
+def baud_from_7bit(n:list) -> int:
+	return n[0] + (n[1] << 7) + (n[2] << 14)
 
 def port_pin_values(port:int, data:int, total_pins:int=20) -> list:
         pin_values = []

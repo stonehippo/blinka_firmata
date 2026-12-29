@@ -651,3 +651,41 @@ class Firmata:
 	# as alias for the standard analog message method
 	async def servo_write(self, pin:int, position:int):
 		await self.pwm_write(pin, position)
+
+	# Serial/UART operations
+	# Set up a uart
+	async def _serial_request(
+			self,
+			port:int,
+			data:tuple=(),
+			mode:int=FirmataConstants.SERIAL_WRITE
+	):
+		operation = [mode & port]
+		to_send = operation + sum([to_7bit(n) for n in data],[])
+		await self._firmata_sysex_command(FirmataConstants.I2C_REQUEST, to_send)
+
+	async def serial_config(self, port:int, baud:int, rxPin:Optional[int], txPin:Optional[int]):
+		# Break the baud value into three 7-bit bytes
+		# rxPin and txPin are optional in the spec, but to keep things simple, we'll always send them
+		to_send = tuple(baud_to_7bit(baud) + [rxPin, txPin])
+		await self._serial_request(port, mode=FirmataConstants.SERIAL_CONFIG, data=to_send)
+
+	async def serial_write(self, port:int, data:tuple=()):
+		await self._serial_request(port, data)
+
+	# request read from the serial port, which will trigger a SERIAL_REPLY
+	async def serial_read(self, port:int, max_bytes:int=0, serial_read_mode:int=FirmataConstants.SERIAL_READ_CONTIUOUSLY):
+		to_send = tuple([serial_read_mode] + to_7bit(max_bytes))
+		await self._serial_request(port, mode=FirmataConstants.SERIAL_READ, data=to_send)
+
+	async def serial_close(self, port:int):
+		await self._serial_request(port, mode=FirmataConstants.SERIAL_CLOSE)
+
+	async def serial_flush(self, port:int):
+		await self._serial_request(port, mode=FirmataConstants.SERIAL_FLUSH)
+
+	# switch the software serial port
+	async def serial_listen(self, port:int):
+		await self._serial_request(port, mode=FirmataConstants.SERIAL_LISTEN)
+
+	
