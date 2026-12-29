@@ -674,8 +674,9 @@ class Firmata:
 		await self._serial_request(port, data)
 
 	# request read from the serial port, which will trigger a SERIAL_REPLY
-	async def serial_read(self, port:int):
-		await self._serial_request(port, mode=FirmataConstants.SERIAL_READ)
+	async def serial_read(self, port:int, max_bytes:int=0, serial_read_mode:int=FirmataConstants.SERIAL_READ_CONTIUOUSLY):
+		to_send = tuple([serial_read_mode] + to_7bit(max_bytes))
+		await self._serial_request(port, mode=FirmataConstants.SERIAL_READ, data=to_send)
 
 	async def serial_close(self, port:int):
 		await self._serial_request(port, mode=FirmataConstants.SERIAL_CLOSE)
