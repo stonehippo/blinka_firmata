@@ -138,3 +138,6 @@ class FirmataConstants:
 	SERIAL_FLUSH =            0x60
 	SERIAL_LISTEN =           0x70
 
+	SERIAL_READ_ONCE =        0x01
+	SERIAL_READ_CONTIUOUSLY = 0x00
+
