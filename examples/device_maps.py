@@ -17,6 +17,9 @@ async def main():
 	try:
 		await board.connect()
 
+		print(f"Firmware: {board.firmata_firmware}")
+		print(f"Firmata Protocol: {board.firmata_protocol}")
+
 		# pretty print the capability map of the device
 		print("\nBoard Capability Map")
 		print("--------------------")
