@@ -13,7 +13,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/c1/0c/7aa5e4fdfc8353a06
 
 [[package]]
 name = "blinka-firmata"
-version = "0.1.0"
+version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "aioserial" },
