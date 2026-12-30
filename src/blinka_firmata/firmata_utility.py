@@ -35,7 +35,7 @@ def port_from_data(data:int) -> int:
 
 def translate_capability_map(cmap:Optional[list]=None) -> Optional[dict]:
 	"""
-	Create a human-readable version of the capability map sent by the firmaware
+	Create a human-readable version of the capability map sent by the firmware
 	"""
 	if cmap is None:
 		return
@@ -47,7 +47,7 @@ def translate_capability_map(cmap:Optional[list]=None) -> Optional[dict]:
 	cap = True # flip flop betwen the capability and its resolution
 	
 	for item in cmap:
-		if item == 127: # this is the end of a pins capablities
+		if item == 127: # this is the end of a pin's capablities
 			tmap[f"pin_{pin}"] = caps
 			caps = []
 			pin = pin + 1

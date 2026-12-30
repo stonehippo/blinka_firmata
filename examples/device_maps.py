@@ -29,18 +29,16 @@ async def main():
 	# pretty print out the analog map
 	print("\nAnalog Pin Map")
 	print("--------------")
-	print("pin # \tIs Analog?\tAnalog Pin Name (Digital Pin Number)")
-	print("======\t==========\t====================================\n")
+	print("pin # \tIs Analog?\tAnalog Pin Name")
+	print("======\t==========\t===============\n")
 	for pin_number in range(0, len(board.analog_map)):
 		if board.analog_map[pin_number] == 127:
 			is_analog = False
 			pin_name = "-"
-			equivalent_pin = ""
 		else:
 			is_analog = True
 			pin_name = f"A{board.analog_map[pin_number]}"
-			equivalent_pin = f"({pin_number})"
-		print(f"pin_{pin_number}\t{is_analog}\t\t{pin_name} {equivalent_pin}")
+		print(f"pin_{pin_number}\t{is_analog}\t\t{pin_name}")
 
 	print("")
 
