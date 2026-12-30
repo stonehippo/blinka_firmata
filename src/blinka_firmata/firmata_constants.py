@@ -44,6 +44,12 @@ class FirmataConstants:
 	# 0x00-0x0F reserved for user-defined commands
 	SERIAL_DATA =             0x60 # communicate with serial devices, including other boards
 	ENCODER_DATA =            0x61 # reply with encoders current positions
+	ACCELSTEPPER_DATA =       0x62 # control a stepper motor
+	REPORT_DIGITAL_PIN =      0x63 # (reserved; proposed)
+	EXTENDED_REPORT_ANALOG =  0x64 # Enable reporting analog channels > 15. 
+	REPORT_FEATURES =         0x65 # (reserved; proposed)
+	SYSTEM_VARIABLES =        0x66 # System Variable Set/Query  (protocol version 2.7)
+	SPI_DATA =                0x68 # SPI commands start with this byte
 	SERVO_CONFIG =            0x70 # set max angle, minPulse, maxPulse, freq
 	STRING_DATA =             0x71 # a string message with 14-bits per char
 	STEPPER_DATA =            0x72 # control a stepper motor
@@ -63,6 +69,7 @@ class FirmataConstants:
 	SAMPLING_INTERVAL =       0x7A # set the poll rate of the main loop (also used for sampling interval query response)
 	SCHEDULER_DATA =          0x7B # send a createtask/deletetask/addtotask/schedule/querytasks/querytask request to the scheduler
 	SAMPLING_INTERVAL_QUERY = 0x7C # request the current sampling interval
+	FREQUENCY_COMMAND =       0x7D # for measuring the frequency of a digital pin that supports it 
 	SYSEX_NON_REALTIME =      0x7E # MIDI Reserved for non-realtime messages
 	SYSEX_REALTIME =          0x7F # MIDI Reserved for realtime messages
 
@@ -141,3 +148,40 @@ class FirmataConstants:
 	SERIAL_READ_ONCE =        0x01
 	SERIAL_READ_CONTIUOUSLY = 0x00
 
+	# Frequency subcommands
+	FREQUENCY_SUBCOMMAND_CLEAR = 0x00
+	FREQUENCY_SUBCOMMAND_QUERY = 0x01
+	FREQUENCY_SUBCOMMAND_REPORT = 0x02
+	FREQUENCY_SUBCOMMAND_FILTER = 0x03
+
+	# Frequency interrupt modes
+	INTERRUPT_MODE_DISABLE =  0x00
+	INTERRUPT_MODE_LOW =      0x01
+	INTERRUPT_MODE_HIGH =     0x02
+	INTERRUPT_MODE_RISING =   0x03
+	INTERRUPT_MODE_FALLING =  0x04
+	INTERRUPT_MODE_CHANGE =   0x05
+
+	# System variable operations
+	SYSTEM_VARIABLE_QUERY =   0x00
+	SYSTEM_VARIABLE_SET =     0x01
+
+	# System variable data types
+	DATA_TYPE_SUCCESS =       0x00 # return on successful read or write
+	DATA_TYPE_READ_ONLY =     0x01 # 
+	DATA_TYPE_WRITE_ONLY =    0x02 
+	DATA_TYPE_UNKNOWN =       0x03
+	DATA_TYPE_VARIABLE_ID_UNKNOW = 0x04
+	DATA_TYPE_ERROR=       0x05
+
+	# System variable IDs
+	VARIABLE_ID_FUNCTION_CHECK = 0x00
+	VARIABLE_ID_MAX_LENGTH =     0x01
+	VARIABLE_ID_BUFFER_SIZE =    0x02
+	# NOTE: values 3-99 currently reserved
+	VARIABLE_ID_ADC_BIT_DEPTH =  0x64
+	VARIABLE_ID_PWM_FREQUENCY =  0x65
+	VARIABLE_ID_ENTER_SLEEP_MODE = 0x66
+	VARIABLE_ID_SET_SLEEP_WAKE_PIN = 0x67
+
+	
