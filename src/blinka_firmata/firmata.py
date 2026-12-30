@@ -189,7 +189,7 @@ class Firmata:
 			self._device = aioserial.AioSerial(
 				port=self._port,
 				baudrate=self._baudrate,
-				timeout=1,
+				timeout=timeout,
 				write_timeout=0
 			)
 
