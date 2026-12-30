@@ -14,35 +14,41 @@ BOARD_SPEED = 115200
 # Automatically detect and connect to a Firmata device
 async def main():
 	board = Firmata(baud=BOARD_SPEED)
-	await board.connect()
+	try:
+		await board.connect()
 
-	# pretty print the capability map of the device
-	print("\nBoard Capability Map")
-	print("--------------------")
-	print("pin # \tcapabilities")
-	print("======\t============\n")
-	for pin in board.readable_capability_map:
-		print(pin, "\t", board.readable_capability_map[pin])
-	
-	print("")
+		# pretty print the capability map of the device
+		print("\nBoard Capability Map")
+		print("--------------------")
+		print("pin # \tcapabilities")
+		print("======\t============\n")
+		for pin in board.readable_capability_map:
+			print(pin, "\t", board.readable_capability_map[pin])
+		
+		print("")
 
-	# pretty print out the analog map
-	print("\nAnalog Pin Map")
-	print("--------------")
-	print("pin # \tIs Analog?\tAnalog Pin Name")
-	print("======\t==========\t===============\n")
-	for pin_number in range(0, len(board.analog_map)):
-		if board.analog_map[pin_number] == 127:
-			is_analog = False
-			pin_name = "-"
+		# pretty print out the analog map
+		print("\nAnalog Pin Map")
+		print("--------------")
+		print("pin # \tIs Analog?\tAnalog Pin Name")
+		print("======\t==========\t===============\n")
+		if board.analog_map is not None:
+			for pin_number in range(0, len(board.analog_map)):
+				if board.analog_map[pin_number] == 127:
+					is_analog = False
+					pin_name = "-"
+				else:
+					is_analog = True
+					pin_name = f"A{board.analog_map[pin_number]}"
+				print(f"pin_{pin_number}\t{is_analog}\t\t{pin_name}")
 		else:
-			is_analog = True
-			pin_name = f"A{board.analog_map[pin_number]}"
-		print(f"pin_{pin_number}\t{is_analog}\t\t{pin_name}")
+			print("This Firmata does not have Analog support enabled")
 
-	print("")
+		print("")
 
-	await board.disconnect()
+		await board.disconnect()
+	except:
+		print("Could not connect to get Firmata info")
 
 
 if __name__ == "__main__":
