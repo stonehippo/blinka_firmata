@@ -553,11 +553,11 @@ class Firmata:
 			command = (FirmataConstants.REPORT_ANALOG + pin, 0)
 		await self._firmata_command(command)
 
-	async def set_extended_report_analog(self, pin, enable=True):
+	async def set_extended_report_analog(self, pin:int, enable:bool=True):
 		if enable:
-			command = (0,1)
+			command = (pin,1)
 		else:
-			command = (0, 0)
+			command = (pin, 0)
 		await self._firmata_sysex_command(FirmataConstants.EXTENDED_REPORT_ANALOG, command)
 
 	async def pwm_write(self, pin:int, value:int):
