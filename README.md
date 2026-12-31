@@ -52,6 +52,7 @@ I'm going to take my time on this work, so I'll be keeping track of what's done 
   - [ ] SPI
 - [x] Servo support
 - [x] Serial support
+- [x] System Variables (added in Firmata protocol 2.7 and support by ConfigurableFirmata 3.1+)
 
 -----
 
