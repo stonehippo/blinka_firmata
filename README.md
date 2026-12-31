@@ -46,7 +46,7 @@ I'm going to take my time on this work, so I'll be keeping track of what's done 
   - [x] SPI
   - [x] Other? (ConfigurableFirmata supports Firmata 2.7.0; I'm going to *eventually* support the Servo and AccelStepper modules, too)
 - [x] ~~Figure out if this should use an existing Firmata client (e.g. [pymata4](https://github.com/MrYsLab/pymata4)) or if I create something new~~ I've decided to build something new. pymata4 (and it's sibling pymata-express) is an archived project and many of the other Python-based Firmata client libraries haven't been updated in a while
-- [x] Get a basic layer working
+- [x] Get a basic layer working, covering everything in the [core Firmata protocol](https://github.com/firmata/protocol/blob/master/protocol.md)
 - [ ] Add support for peripheral types like I2C and SPI
   - [x] I2C
   - [ ] SPI
