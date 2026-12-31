@@ -11,11 +11,11 @@ board = Firmata()
 
 pwm_pin = 11
 
-#
-def map_range(num, inMin, inMax, outMin, outMax):
+# map a value from one range of numbers to another
+def map_range(num:float, inMin:float, inMax:float, outMin:float, outMax:float) -> float:
   return outMin + (float(num - inMin) / float(inMax - inMin) * (outMax - outMin))
 
-# generate sine values
+# generate and cache sine values
 levels = [int(map_range(cos(x/10), -1.0, 1.0, 0, 255)) for x in range(0,360)]
 
 async def main():

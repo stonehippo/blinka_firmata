@@ -1,5 +1,5 @@
 '''
-Blink the LED on a SparkFun Qwiic Button Breakout
+Read the LED brightness on a SparkFun Qwiic Button Breakout
 https://www.sparkfun.com/sparkfun-qwiic-button-breakout.html
 '''
 
@@ -13,7 +13,7 @@ board = Firmata()
 i2c_address = 0x6F
 register = 0x19
 
-# A simple callback that just prints the data received from firmata.
+# A callback that unwwraps and prints the data received from Firmata.
 def echo(data):
     print(f"I2C reply from {hex(data[0])} (register {hex(data[-1])}): {from_7bit(data[1])}")
 

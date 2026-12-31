@@ -1,11 +1,15 @@
+'''
+Retrieve and print out Firmata's protocol and firmware versions, a table of capabilities,
+and (if available) the analog pin names.
+
+This example assumes ConfigurableFirmata, at the default baud of 115,200bps. If using
+StandardFirmata, either set the connection to 57,600bps, or change the speed in the
+firmware when you upload it (which I recommend to improve performance).
+'''
 import asyncio
 from blinka_firmata.firmata import Firmata
 from blinka_firmata.firmata_constants import FirmataConstants
 
-'''
-This example assums that you are using Configurable Firmata, at the default baud
-of 115,200bps.
-'''
 # For StandardFirmata, use 57600
 # BOARD_SPEED = 57600
 BOARD_SPEED = 115200

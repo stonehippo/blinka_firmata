@@ -10,11 +10,11 @@ from blinka_firmata.firmata_constants import FirmataConstants
 
 board = Firmata()
 
-# Analog pin to listen on
+# Analog pins to listen on
 adc01 = 14 # A0 on Arduino UNO
 adc02 = 19 # A5 on Arduino UNO
 
-# A simple callback that just prints the data received from firmata.
+# A simple callback that prints the data received from Firmata.
 def echo(data):
     print(data)
 

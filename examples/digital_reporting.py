@@ -11,7 +11,7 @@ from blinka_firmata.firmata_constants import FirmataConstants
 
 board = Firmata()
 
-# A simple callback that just prints the data received from firmata.
+# A simple callback that prints the data received from Firmata.
 def echo(data):
     print(data)
 

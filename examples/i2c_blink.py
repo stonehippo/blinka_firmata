@@ -13,7 +13,7 @@ register = 0x19
 interval = 0.5
 count = 5
 
-async def blink(count=3, delay=1.0):
+async def blink(count:int=3, delay:float=1.0):
 	for _ in range(count):
 		await board.i2c_write(i2c_address, (register, 0x33)) # type: ignore
 		await asyncio.sleep(delay=delay)

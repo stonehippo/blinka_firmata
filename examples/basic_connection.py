@@ -1,7 +1,9 @@
+'''
+Find and connect to the first serial port with a Firmata-compatible device
+'''
 import asyncio
 from blinka_firmata.firmata import Firmata
 
-# Find and connect to the first serial port with a Firmata-compatible device
 # This assumes the standard baud rate for ConfigurableFirmata of 115200bps
 board = Firmata()
 
