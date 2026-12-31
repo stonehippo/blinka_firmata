@@ -695,4 +695,31 @@ class Firmata:
 	async def serial_listen(self, port:int):
 		await self._serial_request(port, mode=FirmataConstants.SERIAL_LISTEN)
 
-	
+	# System variables
+	# TO DO: implement system variables support (https://github.com/firmata/protocol/blob/master/system-variables.md)
+	async def _system_variable_request(
+			self,
+			operation:int=FirmataConstants.SYSTEM_VARIABLE_QUERY,
+			variable_id:int=0x00,
+			pin:int=0x7F,
+			value:Optional[int]=0x00,
+	):
+		data_type = 0x01 # assume the data type is always a single Int32 (0x01
+		status = 0x00 # status is irrelevant (0x00) in a request, but needs to be padded out
+		command = [operation, data_type, status] + to_7bit(variable_id) + [pin, value]
+		await self._firmata_sysex_command(FirmataConstants.SYSTEM_VARIABLES, command)
+
+	async def set_system_variable(self, variable_id:int, value:int, pin:int):
+		await self._system_variable_request(
+			operation=FirmataConstants.SYSTEM_VARIABLE_SET,
+			variable_id=variable_id,
+			value=value,
+			pin=pin
+		)
+
+	async def query_system_variable(self, variable_id:int, pin:int):
+		await self._system_variable_request(
+			variable_id=variable_id,
+			pin=pin
+		)
+
